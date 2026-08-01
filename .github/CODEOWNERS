@@ -1,0 +1,38 @@
+# Code ownership and review requirements.
+#
+# The monorepo shares one repository across every area, so review enforcement comes from
+# CODEOWNERS rather than from repository permissions — see ADR-0002.
+#
+# Replace the placeholder teams below with real ones when the organisation is set up.
+
+# Default
+*                           @platform-architecture
+
+# Architecture, decisions and process — changes here govern everything else
+/docs/architecture/         @platform-architecture
+/docs/adr/                  @platform-architecture
+/docs/rfc/                  @platform-architecture
+/CONTRIBUTING.md            @platform-architecture
+
+# Public contracts. A careless change here breaks other people's production systems.
+/sdk/                       @platform-architecture @sdk-maintainers
+
+# Financial core. Requires review by someone who understands double-entry accounting.
+/src/Ledger/                @platform-architecture @ledger-owners
+/src/Payments/              @platform-architecture @payments-owners
+/src/Cards/                 @cards-owners
+
+# Platform kernel — the shared kernel is deliberately small; additions need architecture review
+/platform/Kernel/           @platform-architecture
+/platform/PluginHost/       @platform-architecture @security
+/platform/Security/         @security @platform-architecture
+/platform/ControlPlane/     @platform-architecture
+
+# Infrastructure and deployment
+/helm/                      @platform-operations
+/kubernetes/                @platform-operations
+/terraform/                 @platform-operations
+/.github/workflows/         @platform-operations
+
+# Security-sensitive policy
+/kubernetes/policies/       @security @platform-operations
